@@ -56,7 +56,7 @@ export default function EditProfilePage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
+    <div className="p-6">
       <div className="max-w-md mx-auto bg-white rounded-lg shadow-sm p-6">
         <h1 className="text-xl font-semibold mb-6">Edit Profile</h1>
 

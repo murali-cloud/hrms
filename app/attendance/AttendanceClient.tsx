@@ -1,7 +1,6 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import Link from 'next/link'
 
 import {
     calculateWorkedHours,
@@ -21,7 +20,6 @@ type AttendanceRecord = {
 
 
 type Props = {
-    employeeName: string
     attendance: AttendanceRecord[]
     officeStartTime: string
     officeEndTime: string
@@ -30,7 +28,6 @@ type Props = {
 
 
 export default function AttendanceClient({
-    employeeName,
     attendance,
     officeStartTime,
     officeEndTime,
@@ -129,68 +126,7 @@ export default function AttendanceClient({
 
 
     return (
-        <div className="min-h-screen bg-gray-50">
-
-            {/* ================================= */}
-            {/* HEADER */}
-            {/* ================================= */}
-
-            <header className="bg-white border-b">
-
-                <div className="max-w-6xl mx-auto px-6 py-3 flex items-center justify-between">
-
-                    <div className="flex items-center gap-8">
-
-                        <Link
-                            href="/employees"
-                            className="font-semibold text-gray-800"
-                        >
-                            Dayflow
-                        </Link>
-
-
-                        <nav className="flex items-center gap-5 text-sm">
-
-                            <Link
-                                href="/employees"
-                                className="text-gray-500 hover:text-gray-800"
-                            >
-                                Employees
-                            </Link>
-
-
-                            <span className="font-medium text-purple-600">
-                                Attendance
-                            </span>
-
-
-                            <Link
-                                href="/timeoff"
-                                className="text-gray-500 hover:text-gray-800"
-                            >
-                                Time Off
-                            </Link>
-
-                            <Link
-                                href="/settings/attendance"
-                                className="text-gray-500 hover:text-gray-800"
-                            >
-                                Attendance Settings
-                            </Link>
-
-                        </nav>
-
-                    </div>
-
-
-                    <div className="text-sm text-gray-600">
-                        {employeeName}
-                    </div>
-
-                </div>
-
-            </header>
-
+        <div>
 
             {/* ================================= */}
             {/* MAIN */}
@@ -552,7 +488,6 @@ export default function AttendanceClient({
                 </div>
 
             </main>
-
         </div>
     )
 }

@@ -1,8 +1,8 @@
 import { createClient } from '@/lib/supabase/server'
 import { redirect } from 'next/navigation'
 import Link from 'next/link'
-import AvatarMenu from './avatar-menu'
 import CheckInOutWidget from './check-in-out-widget'
+import { mockEmployees } from '@/lib/mockData'
 
 export default async function EmployeesPage() {
   const supabase = await createClient()
@@ -22,7 +22,7 @@ export default async function EmployeesPage() {
 
   const { data: employees } = await supabase
     .from('profiles')
-    .select('id, full_name, profile_picture_url')
+    .select('id, full_name, profile_picture_url, role, department')
     .order('full_name')
     .eq('role', 'employee')
 
@@ -35,27 +35,10 @@ export default async function EmployeesPage() {
   const statusMap = new Map(
     (todaysAttendance || []).map((a) => [a.employee_id, a.status])
   )
+  const displayEmployees = employees?.length ? employees : mockEmployees
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Top nav */}
-      <div className="bg-white border-b px-6 py-3 flex items-center justify-between">
-        <div className="flex items-center gap-6">
-          <span className="font-semibold text-gray-700">Dayflow</span>
-          <nav className="flex gap-4 text-sm">
-            <span className="font-medium text-purple-600">Employees</span>
-            <Link href="/attendance" className="text-gray-500 hover:text-gray-800">
-              Attendance
-            </Link>
-            <Link href="/timeoff" className="text-gray-500 hover:text-gray-800">
-              Time Off
-            </Link>
-          </nav>
-        </div>
-        <AvatarMenu profilePictureUrl={me?.profile_picture_url} />
-      </div>
-
-      <div className="max-w-5xl mx-auto p-6">
+      <div>
         <div className="flex items-center justify-between mb-4">
           {isAdminOrHr && (
             <Link
@@ -69,7 +52,7 @@ export default async function EmployeesPage() {
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {employees?.map((emp) => {
+          {displayEmployees.map((emp) => {
             const status = statusMap.get(emp.id) || 'absent'
             return (
               <Link
@@ -95,7 +78,6 @@ export default async function EmployeesPage() {
           })}
         </div>
       </div>
-    </div>
   )
 }
 

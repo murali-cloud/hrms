@@ -42,7 +42,7 @@ export default function AddEmployeePage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-50 p-4">
+    <div className="flex min-h-[calc(100vh-2rem)] items-center justify-center p-4">
       <div className="bg-white p-8 rounded-lg shadow-md w-full max-w-md">
         <h1 className="text-xl font-semibold mb-6 text-center">Add Employee</h1>
 

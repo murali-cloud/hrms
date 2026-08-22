@@ -54,10 +54,20 @@ export default async function AttendancePage() {
             ascending: false,
         })
 
+    const displayAttendance = attendance?.length
+        ? attendance
+        : [{
+            id: 'mock-attendance-1',
+            employee_id: user.id,
+            date: new Date().toLocaleDateString('en-CA', { timeZone: timezone }),
+            check_in: '2026-08-22T09:05:00+05:30',
+            check_out: '2026-08-22T18:00:00+05:30',
+            status: 'present',
+        }]
+
     return (
         <AttendanceClient
-            employeeName={profile.full_name}
-            attendance={attendance ?? []}
+            attendance={displayAttendance}
             officeStartTime={officeStartTime}
             officeEndTime={officeEndTime}
             timezone={timezone}
